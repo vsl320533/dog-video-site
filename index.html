@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>វីដេអូពិសេស - ឆ្លាតមែនអាអូន!</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="វីដេអូពិសេស - ឆ្លាតមែនអាអូន!" />
+  <meta property="og:description" content="ពីមុនស៊ីតែក្នុងចាន តែឥឡូវចេះស៊ីចំណីឆ្ងាញ់ក្នុងថង់! មើលវីដេអូខ្លីគួរឲ្យស្រឡាញ់នេះ" />
+  <meta property="og:url" content="https://vsl320533.github.io/dog-video-site/" />
+  <meta property="og:image" content="https://vsl320533.github.io/dog-video-site/pic-1.jpg" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="badge">វីដេអូគួរឲ្យស្រឡាញ់</span>
+      <h1>ពីចានបាយ... ទៅស៊ីក្នុងថង់!</h1>
+      <p class="subtitle">
+        ពីមុនតែងតែស៊ីបាយក្នុងចាន តែឥឡូវឡើងថ្នាក់ចេះស៊ីចំណីឆ្ងាញ់ក្នុងថង់ដោយខ្លួនឯង។
+      </p>
+    </header>
+
+    <div class="video-wrapper">
+      <video id="dogVideo" controls playsinline preload="metadata" poster="./pic-1.jpg">
+        <source src="./dog-bag.mp4" type="video/mp4" />
+        Browser របស់អ្នកមិនគាំទ្រការចាក់វីដេអូទេ។
+      </video>
+    </div>
+
+    <div class="controls-bar">
+      <button type="button" id="muteBtn" class="secondary-btn">បិទ/បើកសំឡេង</button>
+      <button type="button" id="speedBtn" class="secondary-btn">ល្បឿន: 1x</button>
+    </div>
+
+    <section class="story-box">
+      <h2>កំណត់ចំណាំសាច់រឿង</h2>
+      <p id="captionText">
+        មើលសកម្មភាពគាត់កំពុងស៊ីចំណីក្នុងថង់ដោយផ្ទាល់ — ឆ្លាត និងគួរឲ្យអស់សំណើចមែនទែន!
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const dogVideo = document.getElementById("dogVideo");
+    const muteBtn = document.getElementById("muteBtn");
+    const speedBtn = document.getElementById("speedBtn");
+
+    const speeds = [1, 1.25, 1.5, 0.75];
+    let speedIndex = 0;
+
+    muteBtn.addEventListener("click", () => {
+      dogVideo.muted = !dogVideo.muted;
+      muteBtn.textContent = dogVideo.muted ? "បើកសំឡេង" : "បិទសំឡេង";
+    });
+
+    speedBtn.addEventListener("click", () => {
+      speedIndex = (speedIndex + 1) % speeds.length;
+      const rate = speeds[speedIndex];
+      dogVideo.playbackRate = rate;
+      speedBtn.textContent = `ល្បឿន: ${rate}x`;
+    });
+  </script>
+</body>
+</html>
